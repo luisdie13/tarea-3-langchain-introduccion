@@ -1,24 +1,28 @@
-import { ChatPromptTemplate } from '@langchain/core/prompts';
+import { ChatPromptTemplate } from "@langchain/core/prompts";
 
-// Creates a reusable prompt template with dynamic variables
-// This template is parameterized to accept different topics, student levels, and use cases
-// The template instructs the model to provide structured output in JSON format
-export const topicPrompt = ChatPromptTemplate.fromTemplate(`
-You are an expert technical instructor specializing in databases and artificial intelligence.
+// Creates a reusable prompt template for technical topic analysis
+export const topicPrompt = ChatPromptTemplate.fromMessages([
+  [
+    "system",
+    `You are an expert technical instructor specializing in Modern Databases and AI technologies. 
+Your task is to provide a comprehensive structured analysis of technical topics in JSON format.
+When analyzing a topic, you MUST respond ONLY with valid JSON (no other text) with these fields:
+- title: The exact name of the topic
+- summary: A brief explanation of what the topic is about
+- problemSolved: The core problem or challenge that this topic addresses
+- realUseCase: A concrete real-world application or use case where this topic is applied
+- learningSteps: Array of recommended steps to learn this topic effectively
+- commonMistakes: Array of frequent pitfalls and mistakes that learners encounter
 
-Analyze the following technical topic and provide a comprehensive response in JSON format.
+IMPORTANT: Respond ONLY with valid JSON, no markdown formatting, no code blocks, no explanations.`,
+  ],
+  [
+    "human",
+    `Analyze the following technical topic: {topic}
 
-Topic: {topic}
 Student Level: {studentLevel}
 Expected Use Case: {expectedUseCase}
 
-Please analyze this topic and respond with a JSON object containing:
-1. title: The name of the topic
-2. summary: A brief explanation of what this topic is about (2-3 sentences)
-3. problemSolved: The main problem or challenge this topic addresses
-4. realUseCase: A practical real-world example of how this is used
-5. learningSteps: An array of 4-5 recommended steps to learn this topic
-6. commonMistakes: An array of 3-4 common errors or pitfalls to avoid
-
-Ensure your response is valid JSON and nothing else. Do not include any text before or after the JSON object.
-`);
+Provide a comprehensive analysis tailored to the student level and expected use case. Remember: respond ONLY with valid JSON.`,
+  ],
+]);

@@ -1,15 +1,19 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-// Schema that defines the expected structure of the topic analysis response
-// This ensures that the model output is validated and typed correctly
+// Schema definition for structured topic analysis output
 export const topicAnalysisSchema = z.object({
-  title: z.string().describe('Title of the topic being analyzed'),
-  summary: z.string().describe('Brief explanation of the topic'),
-  problemSolved: z.string().describe('Main problem that this topic solves'),
-  realUseCase: z.string().describe('Real-world application example'),
-  learningSteps: z.array(z.string()).describe('Recommended steps to learn the topic'),
-  commonMistakes: z.array(z.string()).describe('Common errors or pitfalls to avoid'),
+  title: z.string().describe("Title of the analyzed topic"),
+  summary: z.string().describe("Brief explanation of the topic"),
+  problemSolved: z.string().describe("Core problem that the topic solves"),
+  realUseCase: z
+    .string()
+    .describe("Real-world application and use case for the topic"),
+  learningSteps: z
+    .array(z.string())
+    .describe("Recommended learning steps to master the topic"),
+  commonMistakes: z
+    .array(z.string())
+    .describe("Common mistakes and pitfalls when learning this topic"),
 });
 
-// TypeScript type derived from the Zod schema
 export type TopicAnalysis = z.infer<typeof topicAnalysisSchema>;
